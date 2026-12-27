@@ -1,4 +1,6 @@
 #pragma once
+#include <compare>
+#include <ostream>
 #include <string>
 
 namespace okul {
@@ -12,6 +14,10 @@ namespace okul {
         const std::string& soyad() const { return soyad_; }
 
         bool gecerliMi() const;
+
+        bool operator==(const Ogrenci& o) const { return no_ == o.no_; }
+        auto operator<=>(const Ogrenci& o) const { return no_ <=> o.no_; }
+        friend std::ostream& operator<<(std::ostream& os, const Ogrenci& o);
 
     private:
         std::string no_;

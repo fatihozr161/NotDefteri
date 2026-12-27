@@ -14,4 +14,8 @@ namespace okul {
         return !ad_.empty() && !soyad_.empty();
     }
 
+    std::ostream& operator<<(std::ostream& os, const Ogrenci& o) {
+        return os << o.ad_ << ' ' << o.soyad_ << " (" << o.no_ << ")";
+    }
+
 }
