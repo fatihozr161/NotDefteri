@@ -3,7 +3,12 @@ project(NotDefteri CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_library(cekirdek src/ogrenci.cpp)
+add_library(cekirdek
+        src/ogrenci.cpp
+        src/sinav.cpp
+        src/odev.cpp
+        src/proje.cpp
+)
 target_include_directories(cekirdek PUBLIC include)
 if(MSVC)
     target_compile_options(cekirdek PUBLIC /W4)

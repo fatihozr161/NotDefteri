@@ -1,5 +1,9 @@
 #include <iostream>
-#include "ogrenci.hpp"
+#include <memory>
+#include <vector>
+#include "odev.hpp"
+#include "proje.hpp"
+#include "sinav.hpp"
 
 #ifdef _WIN32
 #include <windows.h>
@@ -10,9 +14,12 @@ int main() {
     SetConsoleOutputCP(65001);
 #endif
 
-    okul::Ogrenci a("202612345", "Ayşe", "Yılmaz");
-    okul::Ogrenci b("202612346", "Mehmet", "Kaya");
-    std::cout << a << '\n';
-    std::cout << (a == b) << '\n';
-    std::cout << (a < b) << '\n';
+    std::vector<std::unique_ptr<okul::Degerlendirme>> notlar;
+    notlar.push_back(std::make_unique<okul::Sinav>("Ara Sınav", 40, 78));
+    notlar.push_back(std::make_unique<okul::Odev>("Lab Ödevleri", 20, 90, 1));
+    notlar.push_back(std::make_unique<okul::Proje>("Dönem Projesi", 40, 85, 90));
+
+    for (const auto& n : notlar) {
+        std::cout << n->tur() << " - " << n->ad() << ": " << n->puan() << '\n';
+    }
 }
