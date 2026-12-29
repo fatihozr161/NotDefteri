@@ -9,6 +9,20 @@ namespace okul {
         return kayitlar_.back();
     }
 
+    DersKaydi* Karne::bul(const std::string& kod) {
+        for (auto& k : kayitlar_) {
+            if (k.ders().kod == kod) return &k;
+        }
+        return nullptr;
+    }
+
+    const DersKaydi* Karne::bul(const std::string& kod) const {
+        for (const auto& k : kayitlar_) {
+            if (k.ders().kod == kod) return &k;
+        }
+        return nullptr;
+    }
+
     double Karne::gano() const {
         double toplam = 0;
         int krediToplami = 0;
