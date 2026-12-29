@@ -1,6 +1,7 @@
 #include <iostream>
 #include <memory>
-#include <vector>
+#include "harf_notu.hpp"
+#include "karne.hpp"
 #include "odev.hpp"
 #include "proje.hpp"
 #include "sinav.hpp"
@@ -14,12 +15,16 @@ int main() {
     SetConsoleOutputCP(65001);
 #endif
 
-    std::vector<std::unique_ptr<okul::Degerlendirme>> notlar;
-    notlar.push_back(std::make_unique<okul::Sinav>("Ara Sınav", 40, 78));
-    notlar.push_back(std::make_unique<okul::Odev>("Lab Ödevleri", 20, 90, 1));
-    notlar.push_back(std::make_unique<okul::Proje>("Dönem Projesi", 40, 85, 90));
+    auto ders = std::make_shared<okul::DersTanimi>(
+        okul::DersTanimi{"BILB2001", "Yazılım Geliştirme I", 5});
 
-    for (const auto& n : notlar) {
-        std::cout << n->tur() << " - " << n->ad() << ": " << n->puan() << '\n';
-    }
+    okul::Karne karne;
+    okul::DersKaydi& kayit = karne.dersEkle(ders);
+    kayit += std::make_unique<okul::Sinav>("Ara Sınav", 40, 78);
+    kayit += std::make_unique<okul::Odev>("Lab Ödevleri", 20, 90, 1);
+    kayit += std::make_unique<okul::Proje>("Dönem Projesi", 40, 85, 90);
+
+    std::cout << "Ortalama: " << kayit.ortalama() << '\n';
+    std::cout << "Harf: " << okul::harfNotu(kayit.ortalama()) << '\n';
+    std::cout << "GANO: " << karne.gano() << '\n';
 }

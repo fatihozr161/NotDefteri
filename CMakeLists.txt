@@ -8,6 +8,9 @@ add_library(cekirdek
         src/sinav.cpp
         src/odev.cpp
         src/proje.cpp
+        src/ders_kaydi.cpp
+        src/harf_notu.cpp
+        src/karne.cpp
 )
 target_include_directories(cekirdek PUBLIC include)
 if(MSVC)
