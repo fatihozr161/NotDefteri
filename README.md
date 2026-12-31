@@ -68,7 +68,7 @@ Veriler bellekte tutulur, program kapanınca silinir.
 
 - [Rapor](docs/rapor.pdf)
 - [Sınıf diyagramı](docs/sinif-diyagrami.png)
-- Demo videosu: EKLENECEK
+
 
 ## Yapay zekâ kullanımı
 
