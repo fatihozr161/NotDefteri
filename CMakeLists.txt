@@ -11,6 +11,7 @@ add_library(cekirdek
         src/ders_kaydi.cpp
         src/harf_notu.cpp
         src/karne.cpp
+        src/soyad_sirasi.cpp
         src/not_defteri.cpp
 )
 target_include_directories(cekirdek PUBLIC include)
@@ -22,6 +23,7 @@ endif()
 
 add_executable(uygulama src/main.cpp)
 target_link_libraries(uygulama PRIVATE cekirdek)
+
 enable_testing()
 add_executable(testler tests/testler.cpp)
 target_link_libraries(testler PRIVATE cekirdek)

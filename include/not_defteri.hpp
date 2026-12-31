@@ -1,8 +1,11 @@
 #pragma once
+#include <cstddef>
 #include <memory>
 #include <ostream>
 #include <string>
 #include <vector>
+#include "hash_tablosu.hpp"
+#include "hatalar.hpp"
 #include "karne.hpp"
 #include "liste.hpp"
 #include "ogrenci.hpp"
@@ -11,31 +14,34 @@ namespace okul {
 
     class NotDefteri {
     public:
-        bool ogrenciEkle(const Ogrenci& o);
-        bool dersEkle(const std::string& kod, const std::string& ad, int kredi);
-        bool derseKaydet(const std::string& no, const std::string& kod);
-        bool notGir(const std::string& no, const std::string& kod,
+        void ogrenciEkle(const Ogrenci& o);
+        void dersEkle(const std::string& kod, const std::string& ad, int kredi);
+        void derseKaydet(const std::string& no, const std::string& kod);
+        void notGir(const std::string& no, const std::string& kod,
                     std::unique_ptr<Degerlendirme> d);
-
-        bool karneYazdir(std::ostream& os, const std::string& no) const;
-        bool dersRaporu(std::ostream& os, const std::string& kod) const;
         void ornekVeriEkle();
 
+        void karneYazdir(std::ostream& os, const std::string& no) const;
+        void dersRaporu(std::ostream& os, const std::string& kod) const;
+        void onurListesi(std::ostream& os, int n) const;
+        void alfabetikListe(std::ostream& os) const;
+
         const Liste<Ogrenci>& ogrenciler() const { return ogrenciler_; }
-        const DersKaydi* kayitBul(const std::string& no, const std::string& kod) const;
+        const DersKaydi& kayitBul(const std::string& no, const std::string& kod) const;
 
     private:
         struct OgrenciKarnesi {
-            std::string no;
+            const Ogrenci* ogrenci;
             Karne karne;
         };
 
-        const Ogrenci* ogrenciBul(const std::string& no) const;
+        std::size_t siraBul(const std::string& no) const;
         std::shared_ptr<const DersTanimi> dersBul(const std::string& kod) const;
 
         Liste<Ogrenci> ogrenciler_;
-        std::vector<std::shared_ptr<const DersTanimi>> dersler_;
         std::vector<OgrenciKarnesi> karneler_;
+        HashTablosu<std::string, std::size_t> numaralar_;
+        std::vector<std::shared_ptr<const DersTanimi>> dersler_;
     };
 
 }

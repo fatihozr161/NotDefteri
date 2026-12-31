@@ -10,6 +10,7 @@ namespace okul {
 
         double puan() const override;
         std::string tur() const override;
+        std::string detay() const override;
 
     private:
         double ham_;

@@ -4,7 +4,7 @@
 namespace okul {
 
     Sinav::Sinav(std::string ad, double agirlik, double ham)
-        : Degerlendirme(std::move(ad), agirlik), ham_(ham) {}
+        : Degerlendirme(std::move(ad), agirlik), ham_(dogrula(ham)) {}
 
     double Sinav::puan() const {
         return ham_;
