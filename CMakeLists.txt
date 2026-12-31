@@ -22,3 +22,7 @@ endif()
 
 add_executable(uygulama src/main.cpp)
 target_link_libraries(uygulama PRIVATE cekirdek)
+enable_testing()
+add_executable(testler tests/testler.cpp)
+target_link_libraries(testler PRIVATE cekirdek)
+add_test(NAME tum_testler COMMAND testler)
